@@ -20,7 +20,7 @@
             pkgs.git
             pkgs.just
             pkgs.flyctl
-            pkgs.gleam
+            # gleam available via ~/.flakes#beam — not included here to avoid deno build
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
             pkgs.libiconv
           ];
