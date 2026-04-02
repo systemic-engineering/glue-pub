@@ -20,16 +20,23 @@
             pkgs.git
             pkgs.just
             pkgs.flyctl
-            # gleam available via ~/.flakes#beam — not included here to avoid deno build
           ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
             pkgs.libiconv
           ];
 
           shellHook = ''
             export LANG=en_US.UTF-8
-            export MIX_HOME=$PWD/.nix-mix
-            export HEX_HOME=$PWD/.nix-hex
-            export PATH=$MIX_HOME/bin:$HEX_HOME/bin:$PATH
+
+            # Isolate mix/hex builds in nix store to avoid cross-user permission issues
+            export MIX_HOME="$PWD/.nix-mix"
+            export HEX_HOME="$PWD/.nix-hex"
+            export MIX_BUILD_PATH="$PWD/_build"
+            export MIX_DEPS_PATH="$PWD/deps"
+            export PATH="$MIX_HOME/bin:$HEX_HOME/bin:$PATH"
+
+            # Ensure owned by current user
+            mkdir -p "$MIX_HOME" "$HEX_HOME"
+
             mix local.hex --force --if-missing > /dev/null 2>&1
             mix local.rebar --force --if-missing > /dev/null 2>&1
           '';

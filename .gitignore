@@ -35,3 +35,8 @@ glue_pub-*.tar
 npm-debug.log
 /assets/node_modules/
 
+
+# Nix build isolation
+/.nix-mix/
+/.nix-hex/
+/flake.lock
