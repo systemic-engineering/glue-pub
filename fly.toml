@@ -1,8 +1,8 @@
 # fly.toml — glue-pub on fly.io
-# Generated stub. Run `fly launch` to complete setup.
+# The garden runtime. systemic.engineering + garden.systemic.engineering
 
-app = "glue-pub"
-primary_region = "ord"
+app = "systemic-engineering"
+primary_region = "fra"
 kill_signal = "SIGTERM"
 kill_timeout = 5
 
@@ -12,15 +12,17 @@ kill_timeout = 5
   release_command = "/app/bin/migrate"
 
 [env]
-  PHX_HOST = "glue-pub.fly.dev"
+  PHX_HOST = "systemic.engineering"
   PORT = "8080"
+  SECRET_KEY_BASE = ""
+  DATABASE_URL = ""
 
 [http_service]
   internal_port = 8080
   force_https = true
   auto_stop_machines = "stop"
   auto_start_machines = true
-  min_machines_running = 0
+  min_machines_running = 1
 
   [http_service.concurrency]
     type = "connections"

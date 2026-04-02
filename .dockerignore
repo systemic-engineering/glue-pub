@@ -1,0 +1,9 @@
+# .dockerignore
+.git
+_build
+deps
+node_modules
+.elixir_ls
+.nix-mix
+.nix-hex
+priv/static/assets
