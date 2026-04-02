@@ -14,8 +14,6 @@ kill_timeout = 5
 [env]
   PHX_HOST = "systemic.engineering"
   PORT = "8080"
-  SECRET_KEY_BASE = ""
-  DATABASE_URL = ""
 
 [http_service]
   internal_port = 8080
