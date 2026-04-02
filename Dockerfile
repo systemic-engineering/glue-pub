@@ -1,7 +1,6 @@
 # Dockerfile for glue-pub — the garden runtime
 # Phoenix LiveView on fly.io Frankfurt
 
-# Build stage
 ARG ELIXIR_VERSION=1.18.4
 ARG OTP_VERSION=27.2
 ARG DEBIAN_VERSION=bookworm-20260316-slim
@@ -10,7 +9,7 @@ ARG RUNNER_IMAGE="debian:${DEBIAN_VERSION}"
 
 FROM ${BUILDER_IMAGE} as builder
 
-RUN apt-get update -y && apt-get install -y build-essential git \
+RUN apt-get update -y && apt-get install -y build-essential git npm \
     && apt-get clean && rm -f /var/lib/apt/lists/*_*
 
 WORKDIR /app
@@ -30,6 +29,9 @@ RUN mix deps.compile
 COPY priv priv
 COPY lib lib
 COPY assets assets
+
+# Install npm deps for phoenix-colocated hooks
+RUN cd assets && npm install 2>/dev/null; true
 
 RUN mix assets.deploy
 RUN mix compile
