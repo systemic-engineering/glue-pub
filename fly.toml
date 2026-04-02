@@ -8,9 +8,6 @@ kill_timeout = 5
 
 [build]
 
-[deploy]
-  release_command = "/app/bin/migrate"
-
 [env]
   PHX_HOST = "systemic.engineering"
   PORT = "8080"

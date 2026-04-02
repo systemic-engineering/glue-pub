@@ -9,7 +9,6 @@ defmodule GluePub.Application do
   def start(_type, _args) do
     children = [
       GluePubWeb.Telemetry,
-      GluePub.Repo,
       {DNSCluster, query: Application.get_env(:glue_pub, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: GluePub.PubSub},
       # Start a worker by calling: GluePub.Worker.start_link(arg)

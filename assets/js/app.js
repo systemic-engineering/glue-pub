@@ -3,19 +3,10 @@ import {Socket} from "phoenix"
 import {LiveSocket} from "phoenix_live_view"
 import topbar from "../vendor/topbar"
 
-let hooks = {}
-
-// Colocated hooks will be added here when LiveViews use them
-try {
-  const {hooks: colocatedHooks} = await import("phoenix-colocated/glue_pub")
-  Object.assign(hooks, colocatedHooks)
-} catch(_) {}
-
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
-  hooks,
 })
 
 topbar.config({barColors: {0: "#00c8c8"}, shadowColor: "rgba(0, 0, 0, .3)"})
