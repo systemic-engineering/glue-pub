@@ -40,3 +40,5 @@ npm-debug.log
 /.nix-mix/
 /.nix-hex/
 /flake.lock
+.direnv/
+.envrc

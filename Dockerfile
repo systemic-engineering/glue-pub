@@ -9,7 +9,7 @@ ARG RUNNER_IMAGE="debian:${DEBIAN_VERSION}"
 
 FROM ${BUILDER_IMAGE} as builder
 
-RUN apt-get update -y && apt-get install -y build-essential git npm \
+RUN apt-get update -y && apt-get install -y build-essential git \
     && apt-get clean && rm -f /var/lib/apt/lists/*_*
 
 WORKDIR /app
@@ -29,9 +29,6 @@ RUN mix deps.compile
 COPY priv priv
 COPY lib lib
 COPY assets assets
-
-# Install npm deps for phoenix-colocated hooks
-RUN cd assets && npm install 2>/dev/null; true
 
 RUN mix assets.deploy
 RUN mix compile
